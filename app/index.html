@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>InterviewCoach – Glassmorphism HR Tips</title>
+  <title>InterviewCoach – HR Interview Tips</title>
   <style>
     :root {
       --glass-bg: rgba(255, 255, 255, 0.12);
@@ -13,95 +13,37 @@
       --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
       --glass-blur: blur(16px);
       --glass-blur-heavy: blur(24px);
-      
-      
       --text-primary: #ffffff;
       --text-secondary: rgba(255, 255, 255, 0.75);
       --text-muted: rgba(255, 255, 255, 0.5);
-      
-      
       --accent: #d946ef;
-      --accent-hover: #e879f9;
       --accent-glow: rgba(217, 70, 239, 0.4);
-      
       --font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; overflow: hidden; }
     body { font-family: var(--font); font-size: 16px; line-height: 1.55; color: var(--text-primary); background-color: #0b0f1a; }
+    button { font: inherit; }
 
     /* Background */
-    .video-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 0; pointer-events: none; }
-    .video-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(88, 28, 135, 0.4)); z-index: 1; pointer-events: none; }
+    .video-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 0; pointer-events: none; }
+    .video-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(88, 28, 135, 0.4)); z-index: 1; pointer-events: none; }
 
-    
-    #app { position: relative; z-index: 2; height: 100vh; display: flex; flex-direction: column; background: transparent; }
-
-    .ribbon {
-      background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-      border-bottom: 1px solid var(--glass-border); color: var(--text-primary);
-      display: flex; align-items: center; gap: 12px; padding: 10px 20px; flex: none; z-index: 10;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
-    
-    /* HEADER LOGO */
-    .ribbon .logo { 
-      width: 44px; 
-      height: 44px; 
-      border-radius: 10px; 
-      background: transparent;
-      border: none; 
-      display: grid; 
-      place-items: center; 
-      overflow: hidden; 
-      padding: 0;
-    }
-    .ribbon .logo img { 
-      width: 160%; 
-      height: 160%; 
-      object-fit: contain; 
-      margin: -30%; 
-    }
-    
+    /* App shell */
+    #app { position: relative; z-index: 2; height: 100vh; display: flex; flex-direction: column; }
+    .ribbon { background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 12px; padding: 10px 20px; flex: none; z-index: 10; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
+    .ribbon .logo { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
+    .ribbon .logo img { width: 160%; height: 160%; object-fit: contain; margin: -30%; }
     .ribbon b { font-weight: 600; font-size: 1.1rem; letter-spacing: 0.5px; }
-    .ribbon .sp { flex: 1; }
-    
-    .rbtn {
-      background: var(--glass-bg); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; padding: 7px 16px;
-      font-weight: 600; transition: all 0.2s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.1); cursor: pointer;
-    }
-    .rbtn:hover { background: var(--glass-bg-hover); border-color: var(--glass-border-light); transform: translateY(-1px); }
-    .ghost { background: transparent; }
-
-    dialog {
-      background: rgba(20, 25, 45, 0.6); backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy);
-      border: 1px solid var(--glass-border-light); border-radius: 20px; padding: 26px; max-width: 460px; width: 92%;
-      color: var(--text-primary); font-family: var(--font); box-shadow: var(--glass-shadow);
-    }
-    dialog::backdrop { background: rgba(5, 10, 20, 0.5); backdrop-filter: blur(5px); }
-    dialog h3 { margin: 0 0 8px; font-weight: 600; }
-    dialog .row2 { display: flex; gap: 10px; margin-top: 20px; }
-    
-    .sec { background: var(--glass-bg); backdrop-filter: blur(4px); color: var(--text-primary); border: 1px solid var(--glass-border); border-radius: 10px; padding: 11px; font-weight: 600; flex: 1; transition: background 0.2s; cursor: pointer; }
-    .sec:hover { background: var(--glass-bg-hover); }
-
     #menu { display: none; background: none; border: 0; color: #fff; font-size: 1.5rem; padding: 0 4px; cursor: pointer; }
-
     .body { flex: 1; display: flex; min-height: 0; padding: 16px; gap: 16px; }
 
     /* Sidebar */
-    aside {
-      width: 290px; background: var(--glass-bg); backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy);
-      border: 1px solid var(--glass-border); border-radius: 20px; display: flex; flex-direction: column; flex: none;
-      color: var(--text-primary); box-shadow: var(--glass-shadow); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden;
-    }
+    aside { width: 290px; background: var(--glass-bg); backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy); border: 1px solid var(--glass-border); border-radius: 20px; display: flex; flex-direction: column; flex: none; box-shadow: var(--glass-shadow); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
     #newChat { margin: 16px; padding: 12px 16px; background: var(--glass-bg); backdrop-filter: blur(6px); border: 1px solid var(--glass-border-light); border-radius: 12px; color: #fff; font-weight: 600; text-align: left; transition: all 0.2s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; }
     #newChat:hover { background: rgba(217, 70, 239, 0.25); border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
-
     .htitle { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--text-secondary); padding: 8px 20px; font-weight: 700; }
-    #hist { list-style: none; margin: 0; padding: 0 10px; overflow-y: auto; flex: 1; }
+    #hist { list-style: none; padding: 0 10px; overflow-y: auto; flex: 1; }
     #hist li { display: flex; align-items: center; border-radius: 10px; margin-bottom: 4px; transition: background 0.2s; }
     #hist li:hover, #hist li.on { background: var(--glass-bg-hover); border: 1px solid rgba(255,255,255,0.1); }
     #hist .t { flex: 1; text-align: left; background: none; border: 0; color: #fff; padding: 10px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; font-weight: 500; border-radius: 10px; cursor: pointer; }
@@ -109,70 +51,31 @@
     #hist li:hover .x, #hist li.on .x { visibility: visible; }
     #hist .x:hover { color: #fca5a5; }
     .empty-h { color: var(--text-secondary); font-size: .9rem; padding: 12px 16px; font-style: italic; }
-    .sidefoot { border-top: 1px solid var(--glass-border); padding: 14px 18px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--text-secondary); }
+    .sidefoot { border-top: 1px solid var(--glass-border); padding: 14px 18px; font-size: .8rem; color: var(--text-secondary); }
 
-    /* Main Chat Area */
+    /* Chat area */
     main { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--glass-bg); backdrop-filter: var(--glass-blur-heavy); -webkit-backdrop-filter: var(--glass-blur-heavy); border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: var(--glass-shadow); overflow: hidden; }
     #log { flex: 1; overflow-y: auto; padding: 24px 20px; scroll-behavior: smooth; }
     .col { max-width: 780px; margin: 0 auto; }
-
     .row { display: flex; gap: 14px; margin-bottom: 24px; align-items: flex-start; }
-    
-    /* CHAT AVATAR */
-    .row .bav { 
-      width: 40px; 
-      height: 40px; 
-      border-radius: 10px; 
-      background: transparent; 
-      border: none; 
-      flex: none; 
-      display: grid; 
-      place-items: center; 
-      overflow: hidden; 
-      padding: 0;
-    }
-    .row .bav img { 
-      width: 160%; 
-      height: 160%; 
-      object-fit: contain; 
-      margin: -30%; 
-    }
-    
+    .row .bav { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center; overflow: hidden; }
+    .row .bav img { width: 160%; height: 160%; object-fit: contain; margin: -30%; }
     .row .txt { white-space: pre-wrap; word-wrap: break-word; padding: 14px 20px; min-width: 0; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 20px 20px 20px 4px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); color: #fff; }
     .row.user { justify-content: flex-end; }
-    .row.user .txt { background: linear-gradient(135deg, rgba(217, 70, 239, 0.3), rgba(139, 92, 246, 0.3)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px 20px 4px 20px; max-width: 80%; }
+    .row.user .txt { background: linear-gradient(135deg, rgba(217, 70, 239, 0.3), rgba(139, 92, 246, 0.3)); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 20px 20px 4px 20px; max-width: 80%; }
     .src { display: block; margin-top: 8px; font-size: .8rem; color: var(--text-secondary); opacity: 0.85; font-style: italic; }
 
     /* Welcome */
     .welcome { text-align: center; padding-top: 6vh; }
-    
-        /* WELCOME SCREEN LARGE LOGO */
-    .welcome .logo { 
-      margin: 0 auto 24px; 
-      width: 150px; 
-      height: 150px; 
-      background: transparent; 
-      border: none; 
-      display: grid; 
-      place-items: center; 
-      overflow: visible; /* Changed from hidden to visible */
-      padding: 0;
-      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5)); 
-    }
-    .welcome .logo img { 
-      width: 100%; 
-      height: 100%; 
-      object-fit: contain; 
-      transform: scale(1.3); /* Scaled up without clipping the edges */
-    }
-    
-    .welcome h2 { margin: 0 0 8px; font-size: 2rem; font-weight: 600; letter-spacing: -0.5px; }
-    .welcome p { margin: 0 0 32px; color: var(--text-secondary); font-size: 1.1rem; }
+    .welcome .logo { margin: 0 auto 24px; width: 150px; height: 150px; display: grid; place-items: center; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5)); }
+    .welcome .logo img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.3); }
+    .welcome h2 { margin-bottom: 8px; font-size: 2rem; font-weight: 600; letter-spacing: -0.5px; }
+    .welcome p { margin-bottom: 32px; color: var(--text-secondary); font-size: 1.1rem; }
     .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
     .cardbtn { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-left: 4px solid var(--accent); border-radius: 16px; padding: 16px 20px; color: #fff; font-weight: 500; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); cursor: pointer; }
     .cardbtn:hover { background: var(--glass-bg-hover); transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 25px rgba(217, 70, 239, 0.2); }
 
-    /* Typing */
+    /* Typing dots */
     .typing { display: inline-flex; gap: 5px; padding: 8px 0; }
     .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); animation: bounce 1.2s infinite; }
     .typing i:nth-child(2) { animation-delay: .18s; }
@@ -180,24 +83,15 @@
     @keyframes bounce { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
 
     /* Composer */
-    .composer { padding: 16px 20px 20px; background: transparent; }
+    .composer { padding: 16px 20px 20px; }
     #form { max-width: 780px; margin: 0 auto; display: flex; align-items: flex-end; gap: 10px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 24px; padding: 10px 10px 10px 20px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); transition: border-color 0.2s, background 0.2s; }
     #form:focus-within { border-color: var(--accent); background: rgba(255, 255, 255, 0.12); }
     textarea { flex: 1; resize: none; border: 0; background: none; font: inherit; color: #fff; max-height: 140px; padding: 8px 0; outline: none; font-size: 1rem; }
     textarea::placeholder { color: var(--text-muted); }
-    #send { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border-light); background: linear-gradient(135deg, rgba(217, 70, 239, 0.8), rgba(139, 92, 246, 0.8)); backdrop-filter: blur(6px); color: #fff; font-size: 1.2rem; transition: all 0.2s ease; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(217, 70, 239, 0.3); cursor: pointer; }
+    #send { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--glass-border-light); background: linear-gradient(135deg, rgba(217, 70, 239, 0.8), rgba(139, 92, 246, 0.8)); color: #fff; transition: all 0.2s ease; display: grid; place-items: center; box-shadow: 0 4px 12px rgba(217, 70, 239, 0.3); cursor: pointer; }
     #send:hover:not(:disabled) { transform: scale(1.05) rotate(-5deg); box-shadow: 0 6px 16px rgba(217, 70, 239, 0.5); }
     #send:disabled { opacity: .4; cursor: default; background: var(--glass-bg); box-shadow: none; }
     .disc { max-width: 780px; margin: 12px auto 0; text-align: center; font-size: .78rem; color: var(--text-secondary); }
-
-    label { display: block; font-size: .85rem; font-weight: 600; margin: 14px 0 6px; color: var(--text-secondary); }
-    input[type=text], input[type=password] { width: 100%; font: inherit; padding: 12px 16px; border: 1px solid var(--glass-border); border-radius: 12px; color: #fff; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: border 0.2s, background 0.2s; }
-    input[type=text]::placeholder, input[type=password]::placeholder { color: var(--text-muted); }
-    input:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.12); outline: none; box-shadow: 0 0 10px var(--accent-glow); }
-    .primary { width: 100%; margin-top: 20px; background: linear-gradient(135deg, rgba(217, 70, 239, 0.8), rgba(139, 92, 246, 0.8)); backdrop-filter: blur(4px); color: #fff; border: 1px solid var(--glass-border-light); border-radius: 12px; padding: 12px; font-weight: 600; transition: all 0.2s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer; }
-    .primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(217, 70, 239, 0.4); }
-    .msg-err { color: #fca5a5; font-size: .9rem; min-height: 1.3em; margin: 10px 0 0; }
-    .fine { font-size: .8rem; color: var(--text-secondary); margin: 14px 0 0; line-height: 1.4; }
 
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
@@ -213,12 +107,10 @@
       .welcome h2 { font-size: 1.6rem; }
       .row.user .txt { max-width: 90%; }
     }
-
     @media (prefers-reduced-motion: reduce) {
       aside { transition: none; }
       .typing i { animation: none; }
-      .cardbtn:hover { transform: none; }
-      #send:hover:not(:disabled) { transform: none; }
+      .cardbtn:hover, #send:hover:not(:disabled) { transform: none; }
     }
   </style>
 </head>
@@ -232,28 +124,18 @@
   <div id="app">
     <header class="ribbon">
       <button id="menu" aria-label="Toggle chat history">☰</button>
-      <div class="logo">
-        <img src="source/bg2.png" alt="Logo">
-      </div>
+      <div class="logo"><img src="source/bg2.png" alt="Logo"></div>
       <b>InterviewCoach</b>
-      <span class="sp"></span>
-      <button class="rbtn ghost" id="gemBtn" title="Gemini settings">⚙ Gemini</button>
     </header>
     <div class="body">
       <aside id="side">
         <button id="newChat">＋ New chat</button>
         <div class="htitle">Chat history</div>
         <ul id="hist"></ul>
-        <div class="sidefoot">
-          <div class="n" style="font-size:.8rem;font-weight:400;color:var(--text-secondary);white-space:normal">
-            Chats are saved in this browser only.
-          </div>
-        </div>
+        <div class="sidefoot">Chats are saved in this browser only.</div>
       </aside>
       <main>
-        <div id="log" role="log" aria-live="polite">
-          <div class="col" id="col"></div>
-        </div>
+        <div id="log" role="log" aria-live="polite"><div class="col" id="col"></div></div>
         <div class="composer">
           <form id="form">
             <textarea id="input" rows="1" placeholder="Ask an interview question…" aria-label="Your question"></textarea>
@@ -267,72 +149,17 @@
     </div>
   </div>
 
-  <dialog id="gemDlg">
-    <h3>Gemini settings</h3>
-    <p class="fine" style="margin-top:0">
-      When on, Gemini rewrites the matching answer from the dataset into a short, friendly reply. It only sees the matched dataset row, so it stays on topic. Off or on error: you get the dataset answer.
-    </p>
-    <label for="gKey">Gemini API key</label>
-    <input type="password" id="gKey" autocomplete="off" placeholder="Paste your key from Google AI Studio">
-    <label for="gModel">Model name</label>
-    <input type="text" id="gModel" placeholder="e.g. gemini-3.5-flash">
-    <p class="fine">
-      The key is saved only in this browser for your account. It is never part of the repository. Anyone using this browser can see it, so use a free key and revoke it after the demo.
-    </p>
-    <p class="msg-err" id="gMsg"></p>
-    <div class="row2">
-      <button class="primary" id="gSave" style="margin:0;flex:1">Save</button>
-      <button class="sec" id="gOff">Turn off</button>
-      <button class="sec" id="gClose">Close</button>
-    </div>
-  </dialog>
-
   <script>
-    const DATA = [
-      {"q": "Tell me about a recent project you are proud of and your role in it.", "a": "Choose a project where you can clearly explain your own part, such as a final year project, an internship task or a personal app. Describe the problem, the technologies you used, what you personally did, and the result. Personal projects outside class are a big plus because they show passion for IT."},
-      {"q": "Tell me about a time you could not solve a problem. What did you do?", "a": "Be honest about the situation and what blocked you. Then explain your next steps, such as searching documentation, asking a senior or teammate, or escalating the issue properly. Interviewers want to see that you stay calm, find help, and learn from it."},
-      {"q": "How do you deal with deadlines?", "a": "Explain how you plan your work, for example by breaking a project into small tasks with their own dates and checking your progress often. Give an example of a tight deadline you met. If a deadline was ever missed, explain how you informed the team early and what you changed afterwards."},
-      {"q": "What preparations do you do before starting a project?", "a": "Explain your steps, such as understanding the requirements, asking questions, researching suitable tools, planning tasks and setting up version control like Git. Mention whether you plan alone or with the team. This shows you are organised and do not just jump straight into coding."},
-      {"q": "Why did you decide to go into IT?", "a": "Explain what genuinely attracts you to IT, such as solving problems, building things with code, or always learning something new. Give a short real example, like the first program or website you made. Then link that interest to why you want this particular role."},
-      {"q": "How do you stay up to date with new technology?", "a": "Mention the real ways you keep learning, such as online courses, tech blogs, YouTube channels, newsletters, podcasts or tech communities. Give one recent thing you learned. This shows you are curious and will keep improving."},
-      {"q": "What would you do if you were in charge of the whole organisation’s technology?", "a": "Show that you can think beyond your own tasks. Share a simple vision, such as improving security, moving systems to the cloud or automating manual work, and explain how you would plan it step by step. This shows leadership potential and a growth mindset."},
-      {"q": "What do you think is the most pressing problem in tech today and how would you fix it?", "a": "Pick one issue you understand well, such as cybersecurity threats, data privacy or the misuse of AI. Explain why it matters to people and businesses, then suggest a clear and realistic solution. This shows big-picture thinking and problem-solving skills."},
-      {"q": "What is your troubleshooting process?", "a": "Use clear steps: first identify the problem and ask questions, then find the cause, test a possible fix, confirm the problem is solved, and finally document what happened. Give a simple example, such as fixing a user’s internet connection."},
-      {"q": "What is an IP address?", "a": "An IP address is a unique number given to every device on a network, such as a laptop or phone, like a home address for computers. It lets devices find and send data to each other over the internet or a local network. An IPv4 address looks like 192.168.1.10."},
-      {"q": "Are you currently working on any personal projects?", "a": "Talk about a project you built in your own time, such as a website, mobile app, game or small tool, and share the GitHub link if you have one. Explain what it does, the technologies you used, and what you learned from it. Employers like personal projects because they show you enjoy coding outside of work or class."},
-      {"q": "How would you explain a technical concept to someone without technical knowledge?", "a": "Avoid jargon and use simple everyday comparisons, such as describing DNS as the internet’s phone book. Check that the person understands by asking questions, and use pictures, diagrams or mock-ups if they help. Give an example, such as explaining your project to a lecturer or helping a family member with their phone."},
-      {"q": "What is a CPU?", "a": "The CPU, or Central Processing Unit, is the main chip that processes instructions in a computer, often called its brain. It runs programs by doing calculations and controlling other parts. Its speed and number of cores affect how fast a computer can work."},
-      {"q": "How would you move a file using the command line?", "a": "On Windows Command Prompt, use the move command, for example: move report.txt D:\\backup. On Linux or macOS, use the mv command, for example: mv report.txt /home/user/backup/. If you are unsure in an interview, explain how you would check the help or documentation."},
-      {"q": "How familiar are you with different operating systems?", "a": "Check the job description to see which systems they use, such as Windows, Linux or macOS. Be honest about which ones you have used and for what, such as Linux for servers or Windows for user support. Show that you are willing to learn any system you know less about."},
-      {"q": "How would you make sure a computer network is secure?", "a": "Mention key tools such as firewalls, secure router settings, VPNs and antivirus software. Add good habits like strong passwords, multi-factor authentication, regular software updates and backups. If you have any real security experience, share it as an example."},
-      {"q": "What software or technologies do you use now, which have you learned before, and how did you learn them?", "a": "Be honest about the tools you know, such as Python, Java, SQL, Git or a cloud platform, and say where you learned them, for example in university courses, online courses or your own projects. Mention any certifications or training you have done. Most importantly, show that you can learn and apply new tools quickly."},
-      {"q": "How does your IT work fit into your company’s overall goals?", "a": "Show that you understand IT supports the whole company, not just your own tasks. Give an example, such as a system you built that saves another department time or keeps customer data safe. Explain that you work with other departments to understand what they need, so your work supports the company’s goals."},
-      {"q": "Which coding language are you most comfortable with?", "a": "Name the languages you know, pick the one you use most, and explain why. For example, say you are most comfortable with Python because you used it in many class projects and your final year project. Give a short example of something you built with it."},
-      {"q": "A website is loading slowly. How would you investigate?", "a": "First check whether it is slow for everyone or just one user. Use the browser’s developer tools to see which files or requests take the longest, and check the server’s CPU, memory and network use. Common causes include slow database queries, large images and too much traffic."},
-      {"q": "When is it appropriate to denormalise a database design?", "a": "Normalisation means organising database tables to avoid duplicate data. Denormalisation is the opposite: adding some duplicate data on purpose so the database can read data faster. It should only be used when performance or scalability needs are important enough to justify the trade-off, such as a reporting system that reads data much more often than it updates it."},
-      {"q": "What is the role of continuous integration (CI) in the automated build process?", "a": "CI means developers merge code into a shared repository often, and each merge is checked by an automated build so problems are caught early."},
-      {"q": "What technical certifications do you have?", "a": "List the certifications that are relevant to the position. Examples include CompTIA, Cisco (CCNA), AWS or Microsoft certificates, or online course certificates from platforms like Coursera. If you don’t have one yet, be honest and mention any certification you are currently studying for."},
-      {"q": "How did your education prepare you for this job?", "a": "Mention the courses, projects and training from your studies that match the job, such as programming, databases or networking subjects. Connect your relevant coursework, training and academic achievements to the role. For example, explain how your final year project or group assignments taught you skills the company needs, like teamwork, Git or problem-solving."},
-      {"q": "What is your experience with web development, including HTML, CSS and JavaScript?", "a": "Be honest about your level and give real examples. Explain that HTML builds the structure of a page, CSS styles it and JavaScript makes it interactive. Mention something you built, such as a portfolio website or a class project, and any frameworks you have tried."},
-      {"q": "What is your experience with software development methods such as Agile or Waterfall?", "a": "Agile means working in short cycles called sprints, with regular feedback and changes along the way. Waterfall means finishing each phase, such as planning, design, coding and testing, in order before moving to the next. Mention which one you have used, for example a group project where you planned tasks in sprints on a GitHub or Trello board."},
-      {"q": "Have you ever made a mistake on a technical project? What did you do to fix it?", "a": "Choose a real but manageable mistake, such as pushing buggy code or deleting a file by accident. Take ownership, explain how you fixed it quickly, for example by rolling back with Git, and what you changed so it would not happen again, such as testing before pushing."},
-      {"q": "How do you see new AI technology, like ChatGPT, affecting the IT industry?", "a": "Give a balanced view. AI can help IT workers write code faster, answer users and automate repetitive tasks, but it can also make mistakes and raises concerns about data privacy and security. Explain that IT professionals still need strong skills to check AI output and use it responsibly."},
-      {"q": "Are there any areas of IT you would like to learn more about?", "a": "Name one or two areas that genuinely interest you, such as cloud computing, cybersecurity or data analytics, and explain why. Mention what you are already doing to learn, such as an online course or a personal project. If possible, link it to the company’s work."},
-      {"q": "How would you debug a program that is not working?", "a": "First read the error message and try to repeat the problem. Then narrow down where it happens using print statements or a debugger with breakpoints, and check any recent changes. Fix one thing at a time and test again after each change."},
-      {"q": "What is the difference between Git and GitHub?", "a": "Git is a version control tool installed on your computer that tracks changes to your code. GitHub is a website that stores Git projects online, so teams can share code and use pull requests, issues and project boards. You can use Git without GitHub, but GitHub is built on Git."},
-      {"q": "A user cannot log in. What would you check first?", "a": "Start with the simple causes: correct username, Caps Lock, an expired password or a locked account. Then check whether other users have the same problem, which could mean the server or network is down. Reset the password if needed following the company’s security steps, and record what you did."},
-      {"q": "An API request is failing. How would you debug it?", "a": "Read the error message and HTTP status code: 404 usually means a wrong URL, 401 means a login or key problem, and 500 means an error on the server. Test the request in a tool like Postman, check that the data format and API key are correct, and look at the server logs and any recent code changes."}
-    ];
-    
-    const MIN_SCORE = 0.15; 
-    
-    const SYSTEM_PROMPT = "You are InterviewCoach, a friendly HR assistant that gives interview tips. " +
-      "Use the dataset context provided to give the user a helpful answer. " +
-      "If the user is sharing personal experience or asking a follow-up question, acknowledge their input and provide supportive advice. " +
-      "Keep your answer in 3-5 short sentences, in simple English. " +
-      "General guidance only; never promise a job outcome.";
+    /* ============================================================
+       BACKEND HOOK (Backend Developer: replace this function)
+       Receive the user's question, return { answer: "text", source: "optional matched question" }.
+       The interface below does everything else (chat, history, typing dots).
+       ============================================================ */
+    async function getAnswer(q) {
+      return { answer: "The chatbot backend is not connected yet.", source: null };
+    }
 
-    const FALLBACK = "I can only help with interview tips. Try asking about deadlines, troubleshooting, handling problems, personal projects or basic IT questions.";
+    /* ===== Interface ===== */
     const SUGGEST = [
       "How do you deal with deadlines?",
       "What is your troubleshooting process?",
@@ -340,84 +167,14 @@
       "How would you make sure a computer network is secure?"
     ];
 
-    const STOP = new Set("a an the and or of to in on for with is are was were be been do does did you your i me my we what how why when which who would could should can will about tell if it its this that as at by from into than then so not no any have has had today now".split(" "));
-    function tokens(t) {
-      return (t.toLowerCase().match(/[a-z0-9]+/g) || [])
-        .filter(w => w.length > 1 && !STOP.has(w))
-        .map(w => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) ? w.slice(0, -1) : w);
-    }
-    const docs = DATA.map(d => tokens(d.q + " " + d.q + " " + d.a));
-    const df = {};
-    docs.forEach(d => new Set(d).forEach(w => df[w] = (df[w] || 0) + 1));
-    const idf = {};
-    Object.keys(df).forEach(w => idf[w] = Math.log((1 + docs.length) / (1 + df[w])) + 1);
-    function vec(toks) {
-      const tf = {};
-      toks.forEach(w => tf[w] = (tf[w] || 0) + 1);
-      const v = {};
-      let n = 0;
-      for (const w in tf) if (idf[w]) { v[w] = tf[w] * idf[w]; n += v[w] * v[w]; }
-      n = Math.sqrt(n) || 1;
-      for (const w in v) v[w] /= n;
-      return v;
-    }
-    const vecs = docs.map(vec);
-    function search(q) {
-      const qv = vec(tokens(q));
-      let best = { score: 0, i: -1 };
-      vecs.forEach((dv, i) => {
-        let s = 0;
-        for (const w in qv) if (dv[w]) s += qv[w] * dv[w];
-        if (s > best.score) best = { score: s, i };
-      });
-      return best;
-    }
-
-    const GEMINI_URL = m => "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(m) + ":generateContent";
-    
-    function gemSettings() { return load("ic_gemini", null); }
-    async function callLLM(question, row) {
-      const g = gemSettings();
-      if (!g || !g.key || !g.model) return null;
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 15000);
-      try {
-        const r = await fetch(GEMINI_URL(g.model), {
-          method: "POST",
-          signal: ctrl.signal,
-          headers: { "Content-Type": "application/json", "x-goog-api-key": g.key },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-            contents: [{ role: "user", parts: [{ text: "Dataset context:\nQ: " + row.q + "\nA: " + row.a + "\n\nUser question: " + question }] }],
-            generationConfig: { temperature: 0.5, maxOutputTokens: 400 }
-          })
-        });
-        if (!r.ok) return null;
-        const d = await r.json();
-        const t = d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts.map(p => p.text || "").join("").trim();
-        return t || null;
-      } catch (e) { return null; } finally { clearTimeout(timer); }
-    }
-    
-    async function getAnswer(q) {
-      const hit = search(q);
-      if (hit.i < 0) return { answer: FALLBACK };
-      
-      const row = DATA[hit.i];
-      let text = null;
-      try { text = await callLLM(q, row); } catch (e) { }
-      return { answer: text || row.a, source: row.q + (text ? "  ·  refined by Gemini" : "") };
-    }
-
     const $ = id => document.getElementById(id);
     function load(k, def) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
-    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-    function drop(k) { try { localStorage.removeItem(k); } catch (e) { } }
+    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
 
     let chats = load("ic_chats", []), current = null, busy = false;
     const persist = () => save("ic_chats", chats);
     function getChat() { return chats.find(c => c.id === current); }
-    
+
     function renderHist() {
       const ul = $("hist");
       ul.innerHTML = "";
@@ -445,14 +202,14 @@
         li.append(t, x); ul.appendChild(li);
       });
     }
-    
+
     function botAvatar() {
       const d = document.createElement("div");
       d.className = "bav";
       d.innerHTML = '<img src="source/bg2.png" alt="Bot">';
       return d;
     }
-    
+
     function row(role, text, source) {
       const r = document.createElement("div");
       r.className = "row " + role;
@@ -467,7 +224,7 @@
       r.appendChild(t);
       return r;
     }
-    
+
     function renderChat() {
       const col = $("col");
       col.innerHTML = "";
@@ -489,42 +246,41 @@
       c.messages.forEach(m => col.appendChild(row(m.role, m.text, m.source)));
       $("log").scrollTop = $("log").scrollHeight;
     }
-    
+
     async function send(q) {
       q = q.trim();
       if (!q || busy) return;
       busy = true;
       $("send").disabled = true;
-      
+
       let c = getChat();
       if (!c) {
         c = { id: "c" + Date.now(), title: q.length > 40 ? q.slice(0, 40) + "…" : q, updated: Date.now(), messages: [] };
         chats.push(c);
         current = c.id;
       }
-      
       c.messages.push({ role: "user", text: q });
       c.updated = Date.now();
       persist(); renderHist(); renderChat();
-      
+
       const typing = row("bot", "");
       typing.querySelector(".txt").innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
       $("col").appendChild(typing);
       $("log").scrollTop = $("log").scrollHeight;
-      
-      await new Promise(r => setTimeout(r, 450));
-      const a = await getAnswer(q);
+
+      let a;
+      try { a = await getAnswer(q); } catch (e) { a = { answer: "Sorry, something went wrong. Please try again." }; }
       c.messages.push({ role: "bot", text: a.answer, source: a.source });
       c.updated = Date.now();
       persist();
-      
+
       if (current === c.id) renderChat();
       renderHist();
       busy = false;
       $("send").disabled = false;
       $("input").focus();
     }
-    
+
     $("form").addEventListener("submit", e => {
       e.preventDefault();
       const v = $("input").value;
@@ -532,42 +288,19 @@
       $("input").style.height = "auto";
       send(v);
     });
-    
     $("input").addEventListener("keydown", e => {
       if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
     });
-    
     $("input").addEventListener("input", e => {
       e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + "px";
     });
-    
     $("newChat").onclick = () => {
       current = null; renderHist(); renderChat(); $("side").classList.remove("open"); $("input").focus();
     };
-    
     $("menu").onclick = () => $("side").classList.toggle("open");
     $("log").addEventListener("click", () => $("side").classList.remove("open"));
 
-    function gemBadge() {
-      const g = gemSettings();
-      $("gemBtn").textContent = (g && g.key) ? "⚙ Gemini: ON" : "⚙ Gemini: off";
-    }
-    $("gemBtn").onclick = () => {
-      const g = gemSettings() || {};
-      $("gKey").value = g.key || "";
-      $("gModel").value = g.model || "gemini-3.5-flash";
-      $("gMsg").textContent = "";
-      $("gemDlg").showModal();
-    };
-    $("gClose").onclick = () => $("gemDlg").close();
-    $("gSave").onclick = () => {
-      const key = $("gKey").value.trim(), model = $("gModel").value.trim();
-      if (!key || !model) { $("gMsg").textContent = "Enter both the API key and the model name."; return; }
-      save("ic_gemini", { key, model }); gemBadge(); $("gemDlg").close();
-    };
-    $("gOff").onclick = () => { drop("ic_gemini"); gemBadge(); $("gemDlg").close(); };
-
-    gemBadge(); renderHist(); renderChat();
+    renderHist(); renderChat();
   </script>
 </body>
 </html>
