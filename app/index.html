@@ -153,7 +153,6 @@
         <button id="newChat">＋ New chat</button>
         <div class="htitle">Chat history</div>
         <ul id="hist"></ul>
-        <div class="sidefoot">Chats are saved in this browser only.</div>
       </aside>
       <main>
         <div id="log" role="log" aria-live="polite"><div class="col" id="col"></div></div>
@@ -189,11 +188,6 @@
   </dialog>
 
   <script>
-    /* ============================================================
-       BACKEND HOOK (Backend Developer: replace this function)
-       Receive the user's question, return { answer: "text", source: "optional matched question" }.
-       The interface below does everything else (chat, history, typing dots).
-       ============================================================ */
     async function getAnswer(q) {
       return { answer: "The chatbot backend is not connected yet.", source: null };
     }
@@ -340,9 +334,6 @@
     $("menu").onclick = () => $("side").classList.toggle("open");
     $("log").addEventListener("click", () => $("side").classList.remove("open"));
 
-    /* ===== Ollama settings box =====
-       Backend Developer: read the saved settings with ollamaSettings() -> { url, model } or null,
-       then call  url + "/api/chat"  with that model inside getAnswer(). */
     const OLLAMA_DEFAULT_URL = "http://localhost:11434";
     function ollamaSettings() { return load("ic_ollama", null); }
     function ollamaBadge() {
