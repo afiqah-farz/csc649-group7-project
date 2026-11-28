@@ -24,14 +24,17 @@ The chatbot aims to assist candidates who wish to practice frequently asked inte
 | 4 | Arifah | @arifahnajmie | Domain Specialist |
 
 ## 4. How to Run
+
 ## 5. System Architecture
 ![InterviewCoach System Architecture](docs/architecture.png)
 
-InterviewCoach consists of a frontend, backend, custom dataset and an LLM accessed through the Ollama API.
+InterviewCoach consists of a frontend, backend, custom dataset and an LLM accessed through the Ollama API. The frontend is the user interface where users can ask their questions and see the chatbot's answers. 
 
-The frontend is the user interface where users can ask their questions and see the chatbot's answers. The backend processes the user's request and interacts with the LLM through the Ollama API.
+When a user enters a question, the backend first checks whether it matches a keyword in the custom dataset. If a match is found, the chatbot retrieves the answer directly from the dataset.
 
-When a user asks a question, the backend sends the question to the LLM. The model produces a response based on the prompt and the information provided to it. The answer is then sent back to the backend and display it in the frontend.
+If no matching keyword is found, the system checks whether the question is related to the IT field or not. If it is an IT related question, the backend prepares a prompt and sends it to the Ollama API. The LLM then generates a response and returns it to the chatbot.
+
+For questions outside the IT field, the chatbot displays an apology message. This helps keep InterviewCoach focused on IT interview preparation.
 
 ## 6. Dataset Description
 The project uses a custom dataset containing interview questions and answers related to IT interview preparation.
@@ -50,17 +53,15 @@ The dataset contains 33 question-and-answer pairs covering topics such as:
 - Basic IT knowledge
 - Web development
 
-The dataset is used to support the chatbot's responses during interview preparation.
+The backend checks the user's question for matching keywords in the dataset. If a match is found, the chatbot retrieves the related answer. If no match is found, the system may use the Ollama API to generate an answer for an IT related question.
 
 The dataset file is located at:
 data/interview_it_questions.csv
 
 ## 7. Model Details
-InterviewCoach uses the Ollama API to communicate with a Large Language Model (LLM).
+InterviewCoach uses the Ollama API to communicate with a Large Language Model (LLM). An LLM is an AI model that can process text prompts and produce responses based on the information provided. 
 
-An LLM is an AI model that can read text prompts and produce reponses based on the information given. In this project, the model is used to answer the questions about IT interview preparation.
-
-The Ollama API allows the backend to send user questions to the model and receive the generated responses. This allows the chatbot to provide answers through the application interface.
+In this project, the LLM is used when a user's question does not match the custom dataset but is still related to IT. The backend prepares a prompt and sends it to the Ollama API. The model generates a response, which is then returned to the chatbot interface.
 
 The model details are shown below:
 | Component | Description |
@@ -70,5 +71,10 @@ The model details are shown below:
 | Model Name | |
 
 ## 8. Limitations
-
+1. Ollama runs only on the computer where it is installed, online users can only get answers from the dataset.
+2. The dataset only has 33 Q&A pairs, so some questions may have no suitable match.
+3. Keyword matching may select the wrong answer and cannot detect questions it cannot detect.
+4. Chat history and settings are saved in one browser only and local models can be slow.
+5. The chatbot focuses on IT interview preparation and may not answer questions outside the field.
+   
 ## 9. GenAI use
