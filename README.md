@@ -107,4 +107,4 @@ Please refer here:
 | Nurafiqah | [GenAI Usage - KBG (Nurafiqah)](docs/Perisytiharan_KBG_Nurafiqah.pdf)
 | Umi | [GenAI Usage - KBG (Umi Fatin)](docs/Perisytiharan_KBG_UmiFatin.pdf)
 | Famiza | [GenAI usage - KBG (famizaamira)](docs/Perisytiharan_KBG_NURFAMIZA(649).pdf)
-| Arifah | |
+| Arifah | | [GenAI Usage - KBG (arifahnajmie)](docs/Perisytiharan_KBG_NurArifahNajmie.pdf)
