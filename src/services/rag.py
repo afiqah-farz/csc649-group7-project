@@ -1,5 +1,11 @@
 from pathlib import Path
 import pandas as pd
+from src.services.ollama_service import (
+    generate_ai_response,
+    understand_follow_up
+)
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 SIMILARITY_THRESHOLD = 0.5
 
@@ -30,18 +36,13 @@ def load_dataset():
 
     return df
 
-
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-
-
 def find_best_match(user_question, df):
     """Find the dataset question most similar to the user's question."""
 
     questions = df["Question"].tolist()
 
     # Convert questions into numerical representations
-    vectorizer = TfidfVectorizer()
+    vectorizer = TfidfVectorizer(stop_words="english")
     question_vectors = vectorizer.fit_transform(
         questions + [user_question]
     )
@@ -70,6 +71,19 @@ def is_in_scope(user_question):
     """Check whether a question relates to IT job interview preparation."""
 
     scope_keywords = [
+        #Common HR question
+        "tell me about yourself", "introduce yourself",
+        "why should we hire you", "why do you want this job",
+        "why do you want to work", "where do you see yourself",
+        "what motivates you", "what are your goals", "weakness",
+        "handle conflict", "strength", "work under pressure",
+
+         # Casual English and Malay-English
+        "how to answer", "how do i answer",
+        "how to handle", "macam mana",
+        "bagaimana", "apa", "kenapa",
+        "macam mana nak", "cara nak", "nak jawab",
+
         # Interview and career topics
         "interview", "job", "career", "resume", "cv",
         "recruiter", "salary", "strength", "weakness",
@@ -85,7 +99,11 @@ def is_in_scope(user_question):
         "computing", "data science", "machine learning", 
         "artificial intelligence", "operating system", 
         "mobile application", "information technology", 
-        "computer vision", "web application",
+        "computer vision", "web application", "frontend",
+        "backend", "fullstack", "git", "github", "online shopping", "e-commerce", "ecommerce",
+        "behind the scenes", "how does it work",
+        "how it works", "web application",
+        "mobile app", "payment system", "website", "application",
     ]
 
     question = user_question.lower()
@@ -119,3 +137,30 @@ def get_dataset_response(user_question, df):
         "answer": "Sorry, I can only help with IT job interview preparation. Please ask me something related to IT interviews.",
         "score": None
     }
+
+def get_chatbot_response(user_question, df, chat_history=None):
+    """Connect RAG with Ollama to generate the final chatbot response."""
+
+    # Understand follow-up questions using conversation history
+    contextualized_question = understand_follow_up(
+        user_question,
+        chat_history
+    )
+
+    # Search the dataset using the contextualized question
+    result = get_dataset_response(contextualized_question, df)
+
+    # Return dataset answer
+    if result["source"] == "dataset":
+        return result
+
+    # Generate AI answer using Ollama
+    elif result["source"] == "ai":
+        result["answer"] = generate_ai_response(
+            user_question,
+            chat_history
+        )
+        return result
+
+    # Reject unrelated questions
+    return result
