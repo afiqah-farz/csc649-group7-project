@@ -105,6 +105,6 @@ Please refer here:
 | Student Name | KBG |
 |---|---|
 | Nurafiqah | [GenAI Usage - KBG (Nurafiqah)](docs/Perisytiharan_KBG_Nurafiqah.pdf)
-| Umi | |
+| Umi | [GenAI Usage - KBG (Umi Fatin)](docs/Perisytiharan_KBG_UmiFatin.pdf)
 | Famiza | |
 | Arifah | |
