@@ -30,7 +30,6 @@
     .video-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 0; pointer-events: none; }
     .video-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(88, 28, 135, 0.4)); z-index: 1; pointer-events: none; }
 
-    /* App shell */
     #app { position: relative; z-index: 2; height: 100vh; display: flex; flex-direction: column; }
     .ribbon { background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 12px; padding: 10px 20px; flex: none; z-index: 10; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); }
     .ribbon .logo { width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
@@ -146,7 +145,6 @@
       <div class="logo"><img src="source/bg2.png" alt="Logo"></div>
       <b>InterviewCoach</b>
       <span class="sp"></span>
-      <button class="rbtn" id="ollamaBtn" title="Ollama settings">⚙ Ollama</button>
     </header>
     <div class="body">
       <aside id="side">
@@ -168,24 +166,6 @@
       </main>
     </div>
   </div>
-
-  <dialog id="ollamaDlg">
-    <h3>Ollama settings</h3>
-    <p class="fine" style="margin-top:0">
-      Ollama is the local AI model that rewrites the answer into a short, friendly reply. It runs on your own computer, so no API key is needed.
-    </p>
-    <label for="oUrl">Ollama server address</label>
-    <input type="text" id="oUrl" autocomplete="off" placeholder="http://localhost:11434">
-    <label for="oModel">Model name</label>
-    <input type="text" id="oModel" autocomplete="off" placeholder="e.g. llama3.2">
-    <p class="fine">Start Ollama first and download the model once with: ollama pull llama3.2. This only works on the computer where Ollama is running.</p>
-    <p class="msg-err" id="oMsg"></p>
-    <div class="row2">
-      <button class="primary" id="oSave">Save</button>
-      <button class="sec" id="oOff">Turn off</button>
-      <button class="sec" id="oClose">Close</button>
-    </div>
-  </dialog>
 
   <script>
     async function getAnswer(q, chatHistory = []) {
@@ -211,7 +191,6 @@
             source: data.source
         };
     }
-
 
     /* Suggested questions */
     const SUGGEST = [
