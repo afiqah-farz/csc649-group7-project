@@ -30,58 +30,22 @@ Follow these steps to set up and run InterviewCoach on local computer.
 
 Python, Ollama, visual Studio Code, Live server extension (in Visual studio code). 
 
-**STEP 1: Clone the repository**
-a) open command prompt (cmd) or VS code terminal and run:
-
-   git clone https://github.com/afiqah-farz/csc649-group7-project.git
-     
-b) navigate to project folder:
-
-   cd csc649-group7-project
-
-**STEP 2: Create and activate virtual environment**
-
-a) create virtual environtment
-
-   python -m venv venv
-
-b) activate (windows)
-
-   venv\Scripts\activate
-
-**STEP 3: Install package**
-
-a) Install the required Python packages
-
-   pip install -r requirements.txt
-
-**STEP 4: set up Ollama and model**
-
-*Important: Make sure install Ollama first and run it*
-
-a) download the required AI Model
-
-   ollama pull qwen3.5:2b-q4_K_M
-
-**STEP 5: start backend**
-
-a) run command in terminal (vs code)
-
-   uvicorn src.main:app --reload
-   
-**FastAPI will run at: http://127.0.0.1:8000**
-
-**Step 6: Open frontend**
-
-a) open the project folder in Visual Studio Code.
-
-b) navigate to the app folder.
-
-c) open index.html.
-
-d) right-click and select Open with Live Server.
-
-e) the InterviewCoach interface will open in your web browser.
+| Step | Description |
+|---|---|
+| **STEP 1: Clone the repository** | a) open command prompt (cmd) or VS code terminal and run: git clone https://github.com/afiqah-farz/csc649-group7-project.git
+| | b) navigate to project folder: cd csc649-group7-project |
+| **STEP 2: Create and activate virtual environment** | a) create virtual environtment: python -m venv venv |
+| | b) activate (windows): venv\Scripts\activate |
+| **STEP 3: Install package** | a) Install the required Python packages: pip install -r requirements.txt |
+| **STEP 4: set up Ollama and model** | *Important: Make sure install Ollama first and run it* |
+| | a) download the required AI Model: ollama pull qwen3.5:2b-q4_K_M|
+| **STEP 5: start backend** | a) run command in terminal (vs code): uvicorn src.main:app --reload |
+| | **FastAPI will run at: http://127.0.0.1:8000**|
+| **Step 6: Open frontend** | a) open the project folder in Visual Studio Code. |
+| | b) navigate to the app folder. |
+| | c) open index.html. |
+| | d) right-click and select Open with Live Server. |
+| | e) the InterviewCoach interface will open in your web browser. |
 
 ## 5. System Architecture
 ![InterviewCoach System Architecture](docs/architecture.png)
@@ -137,3 +101,10 @@ The model details are shown below:
 6. AI-generated responses may take longer because the language model runs locally and depends on the computer's processing capabilities.
    
 ## 9. GenAI use
+Please refer here: 
+| Student Name | KBG |
+|---|---|
+| Nurafiqah | [GenAI Usage - KBG (Nurafiqah)](docs/Perisytiharan_KBG_Nurafiqah)
+| Umi | |
+| Famiza | |
+| Arifah | |
