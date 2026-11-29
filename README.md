@@ -108,3 +108,7 @@ Please refer here:
 | Umi | [GenAI Usage - KBG (Umi Fatin)](docs/Perisytiharan_KBG_UmiFatin.pdf)
 | Famiza | [GenAI usage - KBG (famizaamira)](docs/Perisytiharan_KBG_NURFAMIZA(649).pdf)
 | Arifah | [GenAI Usage - KBG (arifahnajmie)](docs/Perisytiharan_KBG_NurArifahNajmie.pdf)
+
+
+## 10. Demo Video
+[Link google drive](https://drive.google.com/drive/folders/1uAP6TgF4ol2Nok9jmKMiAvMMmfrDDF8U?usp=drive_link)
