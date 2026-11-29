@@ -6,6 +6,7 @@ from src.services.ollama_service import (
 )
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+import re
 
 SIMILARITY_THRESHOLD = 0.5
 
@@ -67,48 +68,59 @@ def find_best_match(user_question, df):
         "score": float(best_score)
     }
 
+
 def is_in_scope(user_question):
     """Check whether a question relates to IT job interview preparation."""
 
     scope_keywords = [
-        #Common HR question
-        "tell me about yourself", "introduce yourself",
-        "why should we hire you", "why do you want this job",
-        "why do you want to work", "where do you see yourself",
-        "what motivates you", "what are your goals", "weakness",
-        "handle conflict", "strength", "work under pressure",
+        # HR interview questions
+        "interview", "job interview",
+        "tell me about yourself",
+        "introduce yourself",
+        "why should we hire you",
+        "why do you want this job",
+        "strength", "weakness",
+        "teamwork", "leadership",
+        "communication", "handle conflict",
+        "work under pressure",
+        "problem-solving",
 
-         # Casual English and Malay-English
-        "how to answer", "how do i answer",
-        "how to handle", "macam mana",
-        "bagaimana", "apa", "kenapa",
-        "macam mana nak", "cara nak", "nak jawab",
+        # Career preparation
+        "career", "resume", "cv",
+        "recruiter", "salary",
+        "job application",
+        "job preparation",
+        "work experience",
 
-        # Interview and career topics
-        "interview", "job", "career", "resume", "cv",
-        "recruiter", "salary", "strength", "weakness",
-        "teamwork", "leadership", "communication",
-        "experience", "project", "deadline", "work",
-
-        # IT and technical topics
-        "programming", "coding", "software", "hardware",
-        "database", "api", "network", "cybersecurity",
-        "computer", "technology", "developer", "testing",
-        "debugging", "python", "java", "web development",
-        "system", "technical", "sql", "ai", "cloud", 
-        "computing", "data science", "machine learning", 
-        "artificial intelligence", "operating system", 
-        "mobile application", "information technology", 
-        "computer vision", "web application", "frontend",
-        "backend", "fullstack", "git", "github", "online shopping", "e-commerce", "ecommerce",
-        "behind the scenes", "how does it work",
-        "how it works", "web application",
-        "mobile app", "payment system", "website", "application",
+        # IT technical topics
+        "programming", "coding",
+        "software", "hardware",
+        "database", "api", "network",
+        "cybersecurity", "computer",
+        "technology", "developer",
+        "testing", "debugging",
+        "python", "java", "sql",
+        "web development",
+        "computer science",
+        "machine learning",
+        "artificial intelligence",
+        "operating system",
+        "computer vision",
+        "frontend", "backend",
+        "fullstack", "git", "github",
+        "cloud computing",
+        "data science",
+        "mobile application",
+        "e-commerce",
     ]
 
     question = user_question.lower()
 
-    return any(keyword in question for keyword in scope_keywords)
+    # Match complete words or phrases, not partial words
+    return any(
+        re.search(r"\b" + re.escape(keyword) + r"\b", question)
+        for keyword in scope_keywords
+    )
 
 def get_dataset_response(user_question, df):
     """Decide whether to use the dataset, AI, or reject the question."""
