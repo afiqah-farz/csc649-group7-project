@@ -104,7 +104,7 @@ The model details are shown below:
 Please refer here: 
 | Student Name | KBG |
 |---|---|
-| Nurafiqah | [GenAI Usage - KBG (Nurafiqah)](docs/Perisytiharan_KBG_Nurafiqah)
+| Nurafiqah | [GenAI Usage - KBG (Nurafiqah)](docs/Perisytiharan_KBG_Nurafiqah.pdf)
 | Umi | |
 | Famiza | |
 | Arifah | |
