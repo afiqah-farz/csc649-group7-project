@@ -347,45 +347,6 @@
     $("menu").onclick = () => $("side").classList.toggle("open");
     $("log").addEventListener("click", () => $("side").classList.remove("open"));
 
-    const OLLAMA_DEFAULT_URL = "http://localhost:11434";
-    function ollamaSettings() { return load("ic_ollama", null); }
-    function ollamaBadge() {
-      const g = ollamaSettings();
-      $("ollamaBtn").textContent = (g && g.url) ? "⚙ Ollama: ON" : "⚙ Ollama: off";
-    }
-    $("ollamaBtn").onclick = () => {
-      const g = ollamaSettings() || {};
-      $("oUrl").value = g.url || OLLAMA_DEFAULT_URL;
-      $("oModel").value = g.model || "llama3.2";
-      $("oMsg").textContent = "";
-      $("ollamaDlg").showModal();
-    };
-    $("oClose").onclick = () => $("ollamaDlg").close();
-    $("oSave").onclick = async () => {
-      const url = $("oUrl").value.trim().replace(/\/+$/, ""), model = $("oModel").value.trim();
-      if (!/^https?:\/\//.test(url) || !model) {
-        $("oMsg").textContent = "Enter the server address (starting with http://) and a model name.";
-        return;
-      }
-      save("ic_ollama", { url, model });
-      ollamaBadge();
-      $("oMsg").textContent = "Checking connection…";
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 5000);
-        const r = await fetch(url + "/api/tags", { signal: ctrl.signal });
-        clearTimeout(timer);
-        const d = await r.json();
-        const names = (d.models || []).map(m => m.name);
-        const found = names.some(n => n === model || n.split(":")[0] === model || n.startsWith(model + ":"));
-        if (!found) { $("oMsg").textContent = "Connected, but model not found. Run in a terminal: ollama pull " + model; return; }
-        $("ollamaDlg").close();
-      } catch (e) {
-        $("oMsg").textContent = "Cannot reach Ollama. Is it running? Settings were saved; if it still fails, check OLLAMA_ORIGINS.";
-      }
-    };
-    $("oOff").onclick = () => { drop("ic_ollama"); ollamaBadge(); $("ollamaDlg").close(); };
-
     ollamaBadge(); renderHist(); renderChat();
   </script>
 </body>
